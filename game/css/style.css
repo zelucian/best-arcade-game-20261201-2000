@@ -1,0 +1,33 @@
+/* MOTEFALL page frame: the field is a fixed 1280x800 stage, centred and
+   letterboxed on the deep-space background, scaled to fit any desktop window. */
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #05081a;
+  overflow: hidden;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#game {
+  display: block;
+  width: min(100vw, 160vh);
+  aspect-ratio: 1280 / 800;
+  max-height: 100vh;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+/* Read aloud, never shown: the status line screen readers announce. */
+#status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
